@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="iOS_CarouselView_SnapPoints_Ignored.MainPage">
+
+    <Grid Padding="16"
+          RowDefinitions="Auto,*"
+          RowSpacing="12">
+        <Label x:Name="CurrentIndexLabel"
+               Text="In progress..."
+               FontSize="16"
+               HorizontalOptions="Center" />
+
+        <CarouselView x:Name="CardsCarousel"
+                      Grid.Row="1"
+                      Loop="False"
+                      ItemsSource="{Binding Cards}"
+                      PositionChanged="OnCarouselPositionChanged"
+                      VerticalScrollBarVisibility="Never">
+            <CarouselView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"
+                                   SnapPointsType="MandatorySingle"
+                                   SnapPointsAlignment="Center" />
+            </CarouselView.ItemsLayout>
+
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="16">
+                        <Border Stroke="#1E1E1E"
+                                StrokeThickness="1"
+                                BackgroundColor="#F4F1EA"
+                                StrokeShape="RoundRectangle 18">
+                            <Grid>
+                                <Label Text="{Binding Title}"
+                                       FontSize="36"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       TextColor="#1E1E1E" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+    </Grid>
+
+</ContentPage>
